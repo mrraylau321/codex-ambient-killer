@@ -1,0 +1,64 @@
+These are SYNTHETIC example outputs to illustrate what each command prints.
+Values, timestamps, and IDs below are fabricated for documentation only.
+
+=====================================================================
+$ python3 codex_ambient_killer.py status   (ambient still ON)
+=====================================================================
+Codex config directory: ~/.codex
+
+config.toml: found
+  [desktop] ambient-suggestions-enabled: true (ambient ON)
+
+.codex-global-state.json: found
+  ambient-suggestions-enabled: true (ambient ON)
+  ambient-suggestions-background-refresh: true (ambient ON)
+
+Codex desktop app: RUNNING (12 process(es))
+  Note: the app rewrites .codex-global-state.json when it quits.
+
+Summary: ambient mode is NOT fully disabled. Run `off` to disable it.
+
+=====================================================================
+$ python3 codex_ambient_killer.py off --kill --restart
+=====================================================================
+About to disable Codex ambient mode in: ~/.codex
+
+Codex desktop app is RUNNING (12 process(es)).
+It rewrites .codex-global-state.json on quit, which would undo a
+JSON edit made while it is running.
+Terminating Codex before editing (--kill)...
+  Codex app terminated.
+
+Applying changes:
+  backed up config.toml -> config.toml.bak
+  set [desktop] ambient-suggestions-enabled = false in config.toml
+  backed up .codex-global-state.json -> .codex-global-state.json.bak
+  set ambient-suggestions-enabled=false, ambient-suggestions-background-refresh=false in .codex-global-state.json
+
+  Relaunched Codex.
+
+=====================================================================
+$ python3 codex_ambient_killer.py audit --limit 3
+=====================================================================
+Scanning Codex logs for ambient-related activity: ~/.codex/logs_2.sqlite
+
+HONEST NOTE: this database does not contain token counts or quota
+percentages. It can show that ambient-related code logged activity
+(with timestamps) as circumstantial evidence of background firing,
+but it cannot report exactly how much quota was consumed.
+
+Matched 5 log row(s) mentioning 'ambient'.
+Time range: 2026-06-20 09:14:02  ->  2026-06-27 21:40:55
+
+By log level:
+  INFO: 2
+  DEBUG: 2
+  TRACE: 1
+
+Most recent 3 matching row(s):
+  2026-06-27 21:40:55  [INFO]   codex_core::example_module
+      ambient refresh cycle scheduled (example log line)
+  2026-06-27 18:02:11  [DEBUG]  codex_core::example_module
+      ambient suggestion request dispatched (example log line)
+  2026-06-26 11:30:48  [TRACE]  codex_api::example_endpoint
+      ambient session activity (example log line)
